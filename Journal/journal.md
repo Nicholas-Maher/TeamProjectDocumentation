@@ -92,3 +92,57 @@ We implemented a partially functional main menu using online resources and code 
 We also made progress in addressing the character's bouncing glitch. Although the issue was partially resolved, the changes introduced a problem with the jumping mechanic, which requires further investigation and testing.
 
 In addition, we developed Levels 2 and 3 to a basic, workable state. Both levels still require adjustments, bug fixes, and further development before they are ready for completion. Our next steps are to improve the menu, resolve the jumping issue, and continue refining the levels to ensure the game functions as intended.
+
+
+# 03/11/2026
+
+## Meeting
+Discussed enemy AI behavior and how enemies should interact with the level environment. Initial plans included using patrol boundaries, with the intention of replacing them with obstacle detection so enemies can change direction naturally.
+
+## Progress
+Updated the Enemy class to include player detection while keeping changes isolated to avoid interfering with other team members' code. Implemented configurable enemy spawn positions along the X-axis and adjustable player detection range. Added console output for testing and debugging. Updated player detection to calculate the distance between the centres of the player and enemy, allowing enemies to detect the player when within the configured range.
+
+
+# 05/11/2026
+
+## Meeting
+Discussed enemy visual design and animation. Decided to use Aseprite to create and manipulate enemy sprites, develop animations, and generate sprite sheets. Agreed on a nature-inspired enemy theme to match the game's visual style.
+
+## Progress
+Extended the enemy AI using the existing player detection system to support chasing behavior. Implemented restrictions to prevent enemies from moving beyond platforms or obstacles while chasing the player, avoiding unrealistic movement when the player jumps away. Added a stopping distance so enemies do not overlap the player when approaching from any direction. Created three nature-themed enemy designs inspired by vegetables, including evil-looking variations. Selected a sprite resolution of 50 × 100 pixels to match the existing game assets.
+
+
+# 10/11/2026
+
+##  Meeting
+Discussed the overall progress of the game, reviewed the remaining features that needed to be completed, and identified issues requiring further testing and improvements.
+
+## Progress
+Reviewed and tested existing C++ code to ensure game functionality. Investigated a player sprite jittering issue and tested a workaround, but it negatively affected jumping mechanics, so further improvements were needed. Implemented game states and created the base Screen class. Developed the HUD, leaderboard, game completion timing system, and victory screen functionality.
+
+
+# 17/11/2026
+
+## Meeting
+Discussed level design improvements and reviewed the Earth level layout. Consulted with Patrick and Nick about possible solutions to the player sprite jittering issue. Discussed introducing an isOnGround variable to help manage gravity and player movement.
+
+## Progress
+Edited and tested the Earth level map. Investigated and successfully fixed the player sprite jittering issue. Added the Game Over screen, Sound Manager, and Particle System. Created reusable Button and Bar classes and implemented the power meter. Added configurable player controls and a Restore Defaults button. Fixed several UI issues and created a template function for formatting game completion times.
+
+
+# 24/11/2026
+
+## Meeting
+Discussed the remaining player movement jittering issue and reviewed possible causes. Collaborated on investigating the movement code and testing potential fixes. Patrick eventually identified the issue as being related to the 60 FPS cap.
+
+## Progress
+Implemented the Level Complete screen, including a Next Level button. Adjusted the positioning and sizing of HUD elements to improve the UI layout. Worked on the player's new sprite sheet, ensuring the sprites had the correct dimensions and matched the game's requirements. Reviewed, modified and tested player movement code while investigating the jittering issue.
+
+
+# 27/11/2026
+
+## Meeting
+Discussed the remaining tasks, final improvements and enemy combat mechanics. Reviewed the collision system and identified issues during testing, including repeated enemy damage and incorrect player gravity behavior after defeating an enemy.
+
+## Progress
+Updated the pause menu and merged a pull request. Completed the player sprite sheet, ensuring all sprites had consistent dimensions, replaced the temporary sprites, and updated the code accordingly. Improved the enemy collision system by implementing head-stomp attacks, allowing players to damage enemies by landing on their heads while taking damage when colliding with other parts of their bodies. Added a stomp registration variable to prevent repeated damage from a single attack. Fixed gravity and falling behavior by introducing additional methods to manage jumping, landing and platform movement correctly. Also implemented the Level Complete screen and refined HUD positioning and sizing.
